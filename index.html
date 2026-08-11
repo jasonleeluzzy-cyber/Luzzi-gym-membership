@@ -1,0 +1,136 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Luzzi Gym Membership</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#ff4d4d',
+          secondary: '#00d1b2',
+        },
+        fontFamily: {
+          sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { scroll-behavior: smooth; }
+  .hero-bg { background: linear-gradient(135deg, #111 0%, #222 100%); }
+  .btn-primary { background:#ff4d4d; color:#fff; }
+  .btn-primary:hover { background:#e04343; }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; }
+  .modal-content { background:#fff; padding:2rem; border-radius:0.5rem; max-width:90%; width:400px; }
+</style>
+</head>
+<body class="font-sans antialiased text-gray-100">
+
+<header class="hero-bg text-center py-20 md:py-32">
+  <h1 class="text-5xl md:text-7xl font-bold uppercase mb-4">Luzzi Gym</h1>
+  <p class="text-xl md:text-2xl mb-8">Power. Performance. Pride.</p>
+  <a href="#plans" class="inline-block btn-primary py-3 px-6 rounded-full text-lg font-semibold transition transform hover:scale-105">Join Now</a>
+</header>
+
+<section id="about" class="py-16 px-4 md:px-12 bg-gray-900 text-gray-100">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-4xl font-bold mb-6 text-center">About Luzzi</h2>
+    <p class="text-lg leading-relaxed">Founded by Luzzi, a fitness visionary, our gym blends hardcore training with a community vibe. We push limits, celebrate wins, and keep the energy high.</p>
+  </div>
+</section>
+
+<section id="features" class="py-16 px-4 md:px-12 bg-gray-800 text-gray-100">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+    <div class="text-center">
+      <div class="text-6xl mb-4 text-primary">💪</div>
+      <h3 class="text-2xl font-bold mb-2">State‑of‑the‑Art Equipment</h3>
+      <p>Top‑tier machines, free weights, and functional zones.</p>
+    </div>
+    <div class="text-center">
+      <div class="text-6xl mb-4 text-secondary">🏆</div>
+      <h3 class="text-2xl font-bold mb-2">Expert Coaching</h3>
+      <p>Certified trainers who tailor every session.</p>
+    </div>
+    <div class="text-center">
+      <div class="text-6xl mb-4 text-primary">⚡</div>
+      <h3 class="text-2xl font-bold mb-2">24/7 Access</h3>
+      <p>Work out on your schedule, any hour, any day.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="py-20 px-4 md:px-12 bg-gray-900 text-gray-100">
+  <h2 class="text-4xl font-bold mb-12 text-center">Membership Plans</h2>
+  <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+      <h3 class="text-3xl font-bold mb-4">Basic</h3>
+      <p class="text-5xl font-extrabold mb-4">$29</p>
+      <ul class="mb-6">
+        <li class="mb-2">Unlimited Gym Access</li>
+        <li class="mb-2">Free Group Classes</li>
+        <li class="mb-2">1 Guest Pass per Month</li>
+      </ul>
+      <button class="btn-primary py-2 px-4 rounded-full font-medium" onclick="openModal('basic')">Select</button>
+    </div>
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center border-4 border-primary">
+      <h3 class="text-3xl font-bold mb-4">Pro</h3>
+      <p class="text-5xl font-extrabold mb-4">$49</p>
+      <ul class="mb-6">
+        <li class="mb-2">All Basic Benefits</li>
+        <li class="mb-2">Personal Training (2 Sessions)</li>
+        <li class="mb-2">Nutrition Guidance</li>
+      </ul>
+      <button class="btn-primary py-2 px-4 rounded-full font-medium" onclick="openModal('pro')">Select</button>
+    </div>
+    <div class="bg-gray-800 p-8 rounded-lg shadow-lg text-center">
+      <h3 class="text-3xl font-bold mb-4">Elite</h3>
+      <p class="text-5xl font-extrabold mb-4">$79</p>
+      <ul class="mb-6">
+        <li class="mb-2">All Pro Benefits</li>
+        <li class="mb-2">Unlimited Personal Training</li>
+        <li class="mb-2">VIP Lounge Access</li>
+      </ul>
+      <button class="btn-primary py-2 px-4 rounded-full font-medium" onclick="openModal('elite')">Select</button>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-800 py-8 text-center text-gray-400">
+  <p>&copy; 2026 Luzzi Gym. All rights reserved.</p>
+</footer>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h2 class="text-2xl font-bold mb-4">Join <span id="plan-name"></span> Plan</h2>
+    <form id="signup-form" class="space-y-4">
+      <input type="text" placeholder="Full Name" class="w-full p-2 border rounded" required>
+      <input type="email" placeholder="Email" class="w-full p-2 border rounded" required>
+      <input type="tel" placeholder="Phone" class="w-full p-2 border rounded" required>
+      <button type="submit" class="btn-primary w-full py-2 rounded-full font-medium">Submit</button>
+    </form>
+    <button onclick="closeModal()" class="mt-4 text-sm underline">Cancel</button>
+  </div>
+</div>
+
+<script>
+function openModal(plan) {
+  const nameMap = {basic:'Basic', pro:'Pro', elite:'Elite'};
+  document.getElementById('plan-name').textContent = nameMap[plan];
+  document.getElementById('modal').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+document.getElementById('signup-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert('Thank you! Your request has been received.');
+  closeModal();
+});
+</script>
+
+</body>
+</html>
